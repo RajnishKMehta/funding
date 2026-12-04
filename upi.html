@@ -2,26 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-
-  <script>
-    const CONFIG = {
-      upiId: "rajnishkmehta@upi",
-      payeeName: "RAJNISH KUMAR",
-
-      pageUrl: "https://rajnishkmehta.github.io/funding/upi",
-      qrImage: "https://raw.githubusercontent.com/RajnishKMehta/funding/refs/heads/main/upiqr.png",
-
-      playStoreUrl:
-        "https://play.google.com/store/apps/details?id=in.org.npci.upiapp",
-    };
-
-    CONFIG.upiUrl =
-      `upi://pay?pa=${encodeURIComponent(CONFIG.upiId)}&pn=${encodeURIComponent(CONFIG.payeeName)}`;
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <title>Support Rajnish via UPI</title>
 
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#2b3529" />
   <meta name="color-scheme" content="light" />
   <meta name="robots" content="index,follow" />
@@ -31,9 +15,11 @@
     content="Support my open source projects and development work through UPI."
   />
 
-  <link rel="canonical" href="https://rajnishkmehta.github.io/funding/upi" />
+  <link
+    rel="canonical"
+    href="https://rajnishkmehta.github.io/funding/upi"
+  />
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Support Rajnish via UPI" />
   <meta
@@ -49,7 +35,6 @@
     content="https://raw.githubusercontent.com/RajnishKMehta/funding/refs/heads/main/upiqr.png"
   />
 
-  <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Support Rajnish via UPI" />
   <meta
@@ -61,7 +46,6 @@
     content="https://raw.githubusercontent.com/RajnishKMehta/funding/refs/heads/main/upiqr.png"
   />
 
-  <!-- iOS -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta
     name="apple-mobile-web-app-status-bar-style"
@@ -95,7 +79,11 @@
         BlinkMacSystemFont,
         "Segoe UI",
         sans-serif;
-      background: linear-gradient(135deg, var(--bg) 0%, var(--bg-2) 100%);
+      background: linear-gradient(
+        135deg,
+        var(--bg) 0%,
+        var(--bg-2) 100%
+      );
       color: var(--text);
     }
 
@@ -125,7 +113,11 @@
       height: 72px;
       margin: 0 auto 18px;
       border-radius: 18px;
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      background: linear-gradient(
+        135deg,
+        var(--accent) 0%,
+        var(--accent-2) 100%
+      );
       display: flex;
       align-items: center;
       justify-content: center;
@@ -184,7 +176,9 @@
       cursor: pointer;
       background: var(--accent);
       color: white;
-      transition: transform 0.15s ease, background 0.15s ease;
+      transition:
+        transform 0.15s ease,
+        background 0.15s ease;
     }
 
     .btn:hover {
@@ -245,7 +239,6 @@
       color: var(--muted);
     }
 
-    /* Desktop layout: QR moves to the right side */
     @media (min-width: 760px) {
       .card {
         max-width: 760px;
@@ -297,12 +290,7 @@
         Attempting to launch your preferred UPI application.
       </p>
 
-      <div
-        id="upiId"
-        class="upi-id hidden"
-      >
-        rajnishkmehta@upi
-      </div>
+      <div id="upiId" class="upi-id hidden"></div>
 
       <a
         id="retryBtn"
@@ -315,100 +303,260 @@
       <a
         id="installBtn"
         class="btn secondary hidden"
-        href="https://play.google.com/store/apps/details?id=in.org.npci.upiapp"
+        href="#"
         target="_blank"
         rel="noopener noreferrer"
       >
         Install BHIM UPI
       </a>
 
-      <div class="footer">
-        Support my open source projects and development work.
-      </div>
+      <div class="footer" id="footer"></div>
     </div>
 
     <div class="qr-wrap">
       <img
         id="qr"
         class="qr"
-        src="https://raw.githubusercontent.com/RajnishKMehta/funding/refs/heads/main/upiqr.png"
         alt="UPI QR Code"
       />
-      <div class="qr-caption">Scan with any UPI app</div>
-    </div>
 
-    <noscript>
-      <div style="margin-top:20px">
-        <p>
-          JavaScript is disabled. Tap below to open UPI manually.
-        </p>
-
-        <a
-          class="btn"
-          href="upi://pay?pa=rajnishkmehta@upi&pn=RAJNISH%20KUMAR"
-        >
-          Open UPI
-        </a>
+      <div class="qr-caption">
+        Scan with any UPI app
       </div>
-    </noscript>
+    </div>
   </main>
 
+  <noscript>
+    <p style="color:white;text-align:center;padding:20px">
+      JavaScript is required to generate your UPI payment link.
+    </p>
+  </noscript>
+
   <script>
+    // ==========================================
+    // CONFIGURATION
+    // ==========================================
+
+    const CONFIG = {
+
+      // UPI Payment Information
+      payment: {
+        upiId: "rajnishkmehta@upi",
+        payeeName: "RAJNISH KUMAR",
+        currency: "INR",
+        transactionNote: "Support Rajnish",
+
+        // Optional parameters
+        amount: null,
+        transactionReference: null,
+        merchantCode: null
+      },
+
+      // Page Information
+      page: {
+        title: "Support Rajnish via UPI",
+        description:
+          "Support my open source projects and development work through UPI.",
+        footer:
+          "Support my open source projects and development work."
+      },
+
+      // Assets
+      assets: {
+        qrImage:
+          "https://raw.githubusercontent.com/RajnishKMehta/funding/refs/heads/main/upiqr.png",
+
+        playStoreUrl:
+          "https://play.google.com/store/apps/details?id=in.org.npci.upiapp"
+      },
+
+      // Behaviour
+      behavior: {
+        autoOpen: true,
+        autoOpenDelay: 100,
+        fallbackDelay: 2500
+      }
+
+    };
+
+
+    // ==========================================
+    // UPI URL GENERATOR
+    // ==========================================
+
+    function generateUpiUrl(config) {
+
+      const payment = config.payment;
+
+      const params = new URLSearchParams();
+
+      // Required parameters
+      params.set("pa", payment.upiId);
+      params.set("pn", payment.payeeName);
+      params.set("cu", payment.currency);
+
+      // Optional parameters
+      const optionalParams = {
+        tn: payment.transactionNote,
+        am: payment.amount,
+        tr: payment.transactionReference,
+        mc: payment.merchantCode
+      };
+
+      for (const [key, value] of Object.entries(optionalParams)) {
+
+        if (
+          value !== null &&
+          value !== undefined &&
+          value !== ""
+        ) {
+          params.set(key, String(value));
+        }
+
+      }
+
+      return `upi://pay?${params.toString()}`;
+    }
+
+
+    // ==========================================
+    // INITIALIZATION
+    // ==========================================
+
     const titleEl = document.getElementById("title");
     const messageEl = document.getElementById("message");
     const retryBtn = document.getElementById("retryBtn");
     const installBtn = document.getElementById("installBtn");
     const upiIdEl = document.getElementById("upiId");
     const qrEl = document.getElementById("qr");
+    const footerEl = document.getElementById("footer");
 
-    retryBtn.href = CONFIG.upiUrl;
-    installBtn.href = CONFIG.playStoreUrl;
-    upiIdEl.textContent = CONFIG.upiId;
-    qrEl.src = CONFIG.qrImage;
+    // Generate payment URL dynamically.
+    const upiUrl = generateUpiUrl(CONFIG);
 
-    // Always show the UPI ID with copy-to-clipboard support
+    // Apply configuration.
+    document.title = CONFIG.page.title;
+
+    titleEl.textContent = CONFIG.page.title;
+    upiIdEl.textContent = CONFIG.payment.upiId;
+    footerEl.textContent = CONFIG.page.footer;
+
+    retryBtn.href = upiUrl;
+    installBtn.href = CONFIG.assets.playStoreUrl;
+    qrEl.src = CONFIG.assets.qrImage;
+
     upiIdEl.classList.remove("hidden");
 
-    upiIdEl.addEventListener("click", () => {
-      navigator.clipboard?.writeText(CONFIG.upiId).then(() => {
+
+    // ==========================================
+    // COPY UPI ID
+    // ==========================================
+
+    upiIdEl.addEventListener("click", async () => {
+
+      try {
+
+        await navigator.clipboard.writeText(
+          CONFIG.payment.upiId
+        );
+
         upiIdEl.classList.add("copied");
-        setTimeout(() => upiIdEl.classList.remove("copied"), 1500);
-      });
+
+        setTimeout(() => {
+          upiIdEl.classList.remove("copied");
+        }, 1500);
+
+      } catch (error) {
+
+        window.prompt(
+          "Copy UPI ID:",
+          CONFIG.payment.upiId
+        );
+
+      }
+
     });
+
+
+    // ==========================================
+    // DEVICE DETECTION
+    // ==========================================
+
+    const isMobile =
+      /Android|iPhone|iPad|iPod/i.test(
+        navigator.userAgent
+      );
+
+
+    // ==========================================
+    // UPI APP LAUNCH
+    // ==========================================
 
     let appOpened = false;
 
     document.addEventListener("visibilitychange", () => {
+
       if (document.hidden) {
         appOpened = true;
       }
+
     });
 
-    const isMobile =
-      /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    function openUpi() {
+      window.location.href = upiUrl;
+    }
+
+
+    function showFallback() {
+
+      if (appOpened) return;
+
+      titleEl.textContent = "Could Not Open UPI";
+
+      messageEl.textContent =
+        "Your browser may have blocked the redirect, or no compatible UPI app is installed. You can retry or copy your UPI ID.";
+
+      retryBtn.classList.remove("hidden");
+      installBtn.classList.remove("hidden");
+
+    }
+
+
+    // ==========================================
+    // PLATFORM HANDLING
+    // ==========================================
 
     if (!isMobile) {
+
       titleEl.textContent = "Scan To Pay";
 
-      messageEl.innerHTML =
+      messageEl.textContent =
         "Scan the QR code with any UPI app (Google Pay, PhonePe, Paytm, BHIM, etc.) or use the UPI ID below.";
+
+    } else if (CONFIG.behavior.autoOpen) {
+
+      setTimeout(
+        openUpi,
+        CONFIG.behavior.autoOpenDelay
+      );
+
+      setTimeout(
+        showFallback,
+        CONFIG.behavior.fallbackDelay
+      );
+
     } else {
-      setTimeout(() => {
-        window.location.href = CONFIG.upiUrl;
-      }, 100);
 
-      setTimeout(() => {
-        if (appOpened) return;
+      titleEl.textContent = "Ready To Pay";
 
-        titleEl.textContent = "Could Not Open UPI";
+      messageEl.textContent =
+        "Tap the button below to open your preferred UPI application.";
 
-        messageEl.innerHTML =
-          "Your browser may have blocked the redirect, or no compatible UPI app is installed. Scan the QR code or copy the UPI ID below instead.";
+      retryBtn.classList.remove("hidden");
 
-        retryBtn.classList.remove("hidden");
-        installBtn.classList.remove("hidden");
-      }, 2500);
     }
+
   </script>
 </body>
 </html>
