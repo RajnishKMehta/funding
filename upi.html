@@ -479,11 +479,15 @@
 
     function generateUpiUrl(config) {
       const payment = config.payment;
-      const params = new URLSearchParams();
+      const parts = [];
 
-      params.set("pa", payment.upiId);
-      params.set("pn", payment.payeeName);
-      params.set("cu", payment.currency);
+      const add = (key, value) => {
+        parts.push(`${key}=${encodeURIComponent(String(value))}`);
+      };
+
+      add("pa", payment.upiId);
+      add("pn", payment.payeeName);
+      add("cu", payment.currency);
 
       const optionalParams = {
         tn: payment.transactionNote,
@@ -498,11 +502,11 @@
           value !== undefined &&
           value !== ""
         ) {
-          params.set(key, String(value));
+          add(key, value);
         }
       }
 
-      return `upi://pay?${params.toString()}`;
+      return `upi://pay?${parts.join("&")}`;
     }
 
 
